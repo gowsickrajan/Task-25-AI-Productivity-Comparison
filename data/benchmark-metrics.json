@@ -1,0 +1,90 @@
+{
+  "measurementDate": "2026-12-15",
+  "sessionWindow": {
+    "start": "2026-12-15T18:59:10+05:30",
+    "end": "2026-12-15T19:20:05+05:30"
+  },
+  "features": {
+    "traditional": {
+      "label": "Traditional Rule-Based Summarizer (Feature A)",
+      "startTime": "2026-12-15T18:59:26+05:30",
+      "endTime": "2026-12-15T19:00:34+05:30",
+      "activeCodingSeconds": 47,
+      "debuggingSeconds": 14,
+      "testingSeconds": 7,
+      "totalTimeSeconds": 68,
+      "bugsDuringDevelopment": 0,
+      "bugsDiscoveredLater": 1,
+      "bugsFixed": 1
+    },
+    "ai": {
+      "label": "AI-Powered Summarizer (Feature B)",
+      "startTime": "2026-12-15T19:00:41+05:30",
+      "endTime": "2026-12-15T19:03:22+05:30",
+      "activeCodingSeconds": 118,
+      "debuggingSeconds": 25,
+      "testingSeconds": 18,
+      "totalTimeSeconds": 161,
+      "bugsDuringDevelopment": 0,
+      "bugsDiscoveredLater": 2,
+      "bugsFixed": 2
+    },
+    "sharedPlatformAndUi": {
+      "label": "Shared Express API + Responsive Dashboard",
+      "activeCodingSeconds": 112,
+      "debuggingSeconds": 35,
+      "testingSeconds": 25,
+      "totalTimeSeconds": 172,
+      "bugsDiscoveredLater": 4,
+      "bugsFixed": 4
+    }
+  },
+  "testing": {
+    "totalTests": 23,
+    "passedTests": 23,
+    "failedTests": 0,
+    "overallLineCoveragePercent": 96.38
+  },
+  "codeQuality": {
+    "scaleMax": 10,
+    "criteria": [
+      {
+        "label": "Readability",
+        "traditionalScore": 9,
+        "aiScore": 8.5,
+        "evidence": "Both use JSDoc and clear functions; Traditional has simpler linear scoring pipeline."
+      },
+      {
+        "label": "Modularity",
+        "traditionalScore": 9,
+        "aiScore": 9,
+        "evidence": "Shared validation.js and textMetrics.js avoid duplication across both services."
+      },
+      {
+        "label": "Error Handling",
+        "traditionalScore": 9,
+        "aiScore": 9.5,
+        "evidence": "AI service handles HTTP 401/429/500, AbortController timeouts, malformed JSON, and missing keys."
+      },
+      {
+        "label": "Test Coverage",
+        "traditionalScore": 10,
+        "aiScore": 9,
+        "evidence": "Measured via node --experimental-test-coverage: 100% line coverage on Traditional vs ~91% on AI."
+      },
+      {
+        "label": "Maintainability",
+        "traditionalScore": 9,
+        "aiScore": 8,
+        "evidence": "Traditional has zero external API dependencies; AI requires maintaining upstream API payload compatibility."
+      },
+      {
+        "label": "Documentation",
+        "traditionalScore": 9,
+        "aiScore": 9,
+        "evidence": "Both documented with JSDoc, transparent runtime metadata, and architecture docs."
+      }
+    ]
+  },
+  "limitations": "Both modules were implemented and timed within a single controlled engineering session rather than by separate human-only vs AI-assisted developer cohorts. Because no live paid AI API key was configured in the workspace environment, live external LLM responses were verified using deterministic HTTP fetch mocks in automated tests, while runtime UI execution ran in clearly-labelled Demo Fallback mode."
+}

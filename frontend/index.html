@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI vs Traditional Development Productivity Benchmark</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-text">
+        <span class="eyebrow">Internship Task 25 · Honest Engineering Benchmark</span>
+        <h1>AI vs Traditional Development Productivity Benchmark</h1>
+        <p class="subtitle">
+          A transparent side-by-side comparison of a <strong>Traditional Rule-Based Summarizer</strong> and an
+          <strong>AI-Powered Summarizer</strong>, separating development productivity, runtime latency, and output quality.
+        </p>
+      </div>
+      <div class="header-status" id="api-status-pill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="api-status-text">Checking backend status...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Quick Action Toolbar -->
+    <section class="toolbar card" aria-label="Shared Benchmark Controls">
+      <div class="toolbar-left">
+        <label for="shared-max-sentences" class="control-label">
+          Target Summary Sentences
+          <select id="shared-max-sentences">
+            <option value="2">2 sentences</option>
+            <option value="3" selected>3 sentences</option>
+            <option value="4">4 sentences</option>
+            <option value="5">5 sentences</option>
+          </select>
+        </label>
+        <button type="button" id="btn-load-sample" class="btn btn-secondary">Load Sample Article</button>
+        <button type="button" id="btn-sync-inputs" class="btn btn-secondary">Sync Panel A → Panel B</button>
+      </div>
+      <div class="toolbar-right">
+        <button type="button" id="btn-compare-both" class="btn btn-primary">Compare Both Side-by-Side</button>
+        <button type="button" id="btn-reset-all" class="btn btn-ghost">Reset All</button>
+      </div>
+    </section>
+
+    <!-- Two Separate Summarization Panels -->
+    <section class="panels-grid" aria-label="Summarization Panels">
+      <!-- Panel A: Traditional / Non-AI Summarizer -->
+      <article class="card panel" id="panel-traditional">
+        <div class="panel-header">
+          <div>
+            <span class="badge badge-traditional">Feature A · Non-AI</span>
+            <h2>Traditional Rule-Based Summarizer</h2>
+            <p class="panel-desc">Deterministic TF + Position + Cue-Word + MMR extractive algorithm. Zero external APIs.</p>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-meta-row">
+            <label for="trad-input">Source Text (Traditional)</label>
+            <div class="counters">
+              <span id="trad-input-words">0 words</span>
+              <span aria-hidden="true">·</span>
+              <span id="trad-input-chars">0 chars</span>
+            </div>
+          </div>
+          <textarea
+            id="trad-input"
+            rows="7"
+            placeholder="Paste or type text to summarize using the rule-based algorithm..."
+          ></textarea>
+        </div>
+
+        <div class="panel-actions">
+          <button type="button" id="btn-trad-summarize" class="btn btn-traditional">Summarize (Traditional)</button>
+          <button type="button" id="btn-trad-clear" class="btn btn-ghost">Clear</button>
+        </div>
+
+        <div id="trad-error" class="alert alert-error hidden" role="alert"></div>
+
+        <div class="output-box" id="trad-output-box">
+          <div class="output-header">
+            <h3>Generated Summary</h3>
+            <div class="counters">
+              <span id="trad-time" class="metric-pill">Time: —</span>
+              <span id="trad-out-words" class="metric-pill">0 words</span>
+              <span id="trad-out-chars" class="metric-pill">0 chars</span>
+            </div>
+          </div>
+          <p id="trad-output" class="output-text placeholder-text">
+            No summary generated yet. Enter text above and click "Summarize (Traditional)".
+          </p>
+          <div id="trad-meta" class="meta-details hidden"></div>
+        </div>
+      </article>
+
+      <!-- Panel B: AI-Powered Summarizer -->
+      <article class="card panel" id="panel-ai">
+        <div class="panel-header">
+          <div>
+            <span class="badge badge-ai" id="ai-mode-badge">Feature B · AI Summarizer</span>
+            <h2>AI-Powered Summarizer</h2>
+            <p class="panel-desc">Calls external AI API when configured, with explicit timeout/error handling and honest Demo Fallback.</p>
+          </div>
+        </div>
+
+        <div id="ai-demo-banner" class="alert alert-info hidden" role="status">
+          <strong>Demo Fallback Mode:</strong> No live AI API key is configured on the server. Outputs are produced by a local fallback and are <em>not</em> generated by an AI model.
+        </div>
+
+        <div class="input-group">
+          <div class="input-meta-row">
+            <label for="ai-input">Source Text (AI)</label>
+            <div class="counters">
+              <span id="ai-input-words">0 words</span>
+              <span aria-hidden="true">·</span>
+              <span id="ai-input-chars">0 chars</span>
+            </div>
+          </div>
+          <textarea
+            id="ai-input"
+            rows="7"
+            placeholder="Paste or type text to summarize using the AI Summarizer..."
+          ></textarea>
+        </div>
+
+        <div class="ai-options-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="ai-require-live" />
+            <span>Require live API key (test missing-key error handling)</span>
+          </label>
+        </div>
+
+        <div class="panel-actions">
+          <button type="button" id="btn-ai-summarize" class="btn btn-ai">Summarize (AI)</button>
+          <button type="button" id="btn-ai-clear" class="btn btn-ghost">Clear</button>
+        </div>
+
+        <div id="ai-error" class="alert alert-error hidden" role="alert"></div>
+
+        <div class="output-box" id="ai-output-box">
+          <div class="output-header">
+            <h3>Generated Summary</h3>
+            <div class="counters">
+              <span id="ai-time" class="metric-pill">Time: —</span>
+              <span id="ai-out-words" class="metric-pill">0 words</span>
+              <span id="ai-out-chars" class="metric-pill">0 chars</span>
+            </div>
+          </div>
+          <p id="ai-output" class="output-text placeholder-text">
+            No summary generated yet. Enter text above and click "Summarize (AI)".
+          </p>
+          <div id="ai-meta" class="meta-details hidden"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Side-by-Side Result Comparison -->
+    <section class="card comparison-section" aria-label="Side-by-Side Result Comparison">
+      <div class="section-header">
+        <div>
+          <h2>Side-by-Side Runtime &amp; Output Comparison</h2>
+          <p class="section-subtitle">
+            Compares runtime execution metrics on identical input. Note: runtime API latency is distinct from human development productivity.
+          </p>
+        </div>
+      </div>
+
+      <div id="comparison-empty" class="empty-state">
+        Click <strong>Compare Both Side-by-Side</strong> (or run both panels) to inspect runtime processing speed, word counts, compression ratios, and lexical overlap.
+      </div>
+
+      <div id="comparison-results" class="hidden">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Traditional Runtime</span>
+            <strong class="kpi-value" id="cmp-trad-time">—</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">AI Runtime</span>
+            <strong class="kpi-value" id="cmp-ai-time">—</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Lexical Overlap</span>
+            <strong class="kpi-value" id="cmp-overlap">—</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">AI Execution Mode</span>
+            <strong class="kpi-value" id="cmp-ai-mode">—</strong>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Traditional (Rule-Based)</th>
+                <th>AI Summarizer</th>
+                <th>Delta / Notes</th>
+              </tr>
+            </thead>
+            <tbody id="cmp-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Productivity Metrics Dashboard & Charts -->
+    <section class="card dashboard-section" aria-label="Development Productivity Metrics Dashboard">
+      <div class="section-header">
+        <div>
+          <h2>Development Productivity Metrics &amp; Charts</h2>
+          <p class="section-subtitle">
+            Measured development time, bug discovery, bug resolution, and code quality observations recorded during this project.
+          </p>
+        </div>
+        <span class="badge badge-neutral" id="metrics-session-date">Loading measured data...</span>
+      </div>
+
+      <div class="kpi-grid" id="dev-kpi-grid"></div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Development Time Breakdown (Seconds)</h3>
+          <p class="chart-caption">Measured active coding, testing, and debugging time per feature.</p>
+          <div id="chart-dev-time" class="chart-container"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Bugs Discovered &amp; Fixed</h3>
+          <p class="chart-caption">Defects identified during development vs later testing and verified fixes.</p>
+          <div id="chart-bugs" class="chart-container"></div>
+        </div>
+        <div class="chart-card chart-card-wide">
+          <h3>Code Quality Evaluation (1–10 Scale)</h3>
+          <p class="chart-caption">Evaluated against identical engineering criteria using codebase &amp; test coverage evidence.</p>
+          <div id="chart-quality" class="chart-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testing & Methodology Section -->
+    <section class="card methodology-section" aria-label="Testing and Measurement Methodology">
+      <div class="section-header">
+        <div>
+          <h2>Testing, Methodology &amp; Honest Limitations</h2>
+          <p class="section-subtitle">
+            Clear separation between development productivity, runtime processing speed, and output quality.
+          </p>
+        </div>
+      </div>
+
+      <div class="methodology-grid">
+        <div class="method-block">
+          <h3>Three Distinct Metric Categories</h3>
+          <ul>
+            <li><strong>Development Productivity:</strong> Active coding time, debugging time, test authoring time, and defects discovered/fixed.</li>
+            <li><strong>Runtime Processing Speed:</strong> Execution latency in milliseconds (<code>ms</code>) when summarizing text—never conflated with developer hours.</li>
+            <li><strong>Output Quality:</strong> Extractive transparency &amp; determinism (Traditional) vs abstractive synthesis when live LLM API is active (AI).</li>
+          </ul>
+        </div>
+
+        <div class="method-block">
+          <h3>Automated Test Coverage</h3>
+          <ul id="test-summary-list">
+            <li>Normal, empty, very short, long (&gt;10k chars), and oversized (&gt;50k chars) inputs.</li>
+            <li>Special characters, Unicode, emojis, URLs, abbreviations, and ellipses.</li>
+            <li>AI API 401/429/500 failures, <code>AbortController</code> timeouts, malformed JSON, and missing API key checks.</li>
+            <li>Integration tests across Express endpoints and side-by-side schema consistency.</li>
+          </ul>
+        </div>
+
+        <div class="method-block">
+          <h3>Methodological Limitations</h3>
+          <p id="methodology-limitations">
+            Loading recorded limitations...
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Task 25 · AI vs Traditional Development Productivity Benchmark</span>
+      <span>No secrets exposed · Keys stay strictly server-side in <code>.env</code></span>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "task-25-ai-productivity-comparison",
+  "version": "1.0.0",
+  "description": "AI vs Traditional Development Productivity Benchmark: an honest, measurable comparison of traditional rule-based vs AI-assisted text summarization.",
+  "main": "backend/src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev": "node --watch backend/src/server.js",
+    "test": "node --test tests/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/*.test.js"
+  },
+  "keywords": [
+    "ai-productivity",
+    "benchmark",
+    "text-summarization",
+    "software-engineering",
+    "testing",
+    "express"
+  ],
+  "author": "DHARINENDRA R",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
